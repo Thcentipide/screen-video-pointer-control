@@ -1,0 +1,43 @@
+  50 pairs encoded, 219 s
+  100 pairs encoded, 440 s
+  150 pairs encoded, 663 s
+  200 pairs encoded, 885 s
+  250 pairs encoded, 1108 s
+  300 pairs encoded, 1330 s
+  NON-FINITE encode: pair 312 config N2-s8 attempt 0
+  350 pairs encoded, 1552 s
+  400 pairs encoded, 1775 s
+  NON-FINITE encode: pair 415 config N2-s2 attempt 0
+  450 pairs encoded, 1997 s
+  500 pairs encoded, 2220 s
+  550 pairs encoded, 2442 s
+  NON-FINITE encode: pair 585 config N2-s1 attempt 0
+  600 pairs encoded, 2664 s
+  650 pairs encoded, 2886 s
+  700 pairs encoded, 3108 s
+  750 pairs encoded, 3330 s
+  800 pairs encoded, 3552 s
+  850 pairs encoded, 3774 s
+  900 pairs encoded, 3996 s
+  950 pairs encoded, 4218 s
+  1000 pairs encoded, 4441 s
+extraction done: 3 non-finite encodes (all retried)
+dropped non-finite pairs: []
+N1        1 frames x  33 ms | target   25 px (within 40: 77%) | motion  90.0 deg | pairs both right 0% (spread 0%) | slow 0% mid 0% fast 0%
+N2-s1     2 frames x  33 ms | target   25 px (within 40: 75%) | motion  14.0 deg | pairs both right 95% (spread 1%) | slow 95% mid 95% fast 96%
+N4-s1     4 frames x  33 ms | target   25 px (within 40: 76%) | motion  14.9 deg | pairs both right 95% (spread 1%) | slow 95% mid 92% fast 97%
+N8-s1     8 frames x  33 ms | target  nan px (within 40: 50%) | motion   nan deg | pairs both right 63% (spread 96%) | slow 63% mid 62% fast 65%
+N16-s1   16 frames x  33 ms | target   25 px (within 40: 74%) | motion  15.5 deg | pairs both right 93% (spread 1%) | slow 93% mid 92% fast 94%
+N2-s2     2 frames x  67 ms | target   25 px (within 40: 77%) | motion  17.5 deg | pairs both right 93% (spread 1%) | slow 94% mid 93% fast 91%
+N4-s2     4 frames x  67 ms | target   25 px (within 40: 77%) | motion  19.4 deg | pairs both right 93% (spread 3%) | slow 96% mid 91% fast 91%
+N8-s2     8 frames x  67 ms | target   24 px (within 40: 77%) | motion  19.0 deg | pairs both right 92% (spread 2%) | slow 94% mid 91% fast 90%
+N16-s2   16 frames x  67 ms | target   25 px (within 40: 75%) | motion  22.2 deg | pairs both right 86% (spread 3%) | slow 94% mid 89% fast 79%
+N2-s4     2 frames x 133 ms | target   24 px (within 40: 78%) | motion  33.8 deg | pairs both right 75% (spread 15%) | slow 91% mid 80% fast 60%
+N4-s4     4 frames x 133 ms | target   24 px (within 40: 77%) | motion  34.7 deg | pairs both right 77% (spread 2%) | slow 89% mid 83% fast 64%
+N8-s4     8 frames x 133 ms | target   24 px (within 40: 78%) | motion  34.3 deg | pairs both right 78% (spread 5%) | slow 86% mid 81% fast 71%
+N16-s4   16 frames x 133 ms | target   24 px (within 40: 77%) | motion  40.5 deg | pairs both right 74% (spread 7%) | slow 81% mid 77% fast 65%
+N2-s8     2 frames x 267 ms | target   25 px (within 40: 77%) | motion  53.9 deg | pairs both right 44% (spread 3%) | slow 61% mid 47% fast 29%
+N4-s8     4 frames x 267 ms | target   23 px (within 40: 81%) | motion  52.9 deg | pairs both right 58% (spread 5%) | slow 69% mid 62% fast 47%
+N8-s8     8 frames x 267 ms | target   23 px (within 40: 80%) | motion  49.4 deg | pairs both right 62% (spread 4%) | slow 72% mid 64% fast 53%
+N16-s8   16 frames x 267 ms | target   23 px (within 40: 78%) | motion  54.3 deg | pairs both right 57% (spread 1%) | slow 70% mid 66% fast 39%
+saved results/history_sweep_20261219_061846.json

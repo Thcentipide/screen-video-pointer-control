@@ -1,0 +1,3 @@
+--- speech stand-in: 4 threads on the efficiency cores; us: performance cores, high priority
+B480  always soak-all  p50  22.1 p99  27.7 max  42.4 ms | late   2 skipped   0 of 18000 | overview encoded 18000 (p99 27.7) reused p99 nan | age drift -0.000 ms/s | cmd->goal 269/869 ms | 1.43 GB
+saved results/replay_20261218_203747.json

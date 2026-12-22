@@ -1,0 +1,206 @@
+{
+ "expert (knows everything)": {
+  "click": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.5333333333333333
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.8666666666666667
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.9266666666666666,
+   "low": 0.8914679042010732,
+   "high": 0.9510763688675256,
+   "wrong_press": 0.07333333333333333,
+   "median_seconds": 0.6333333333333333
+  },
+  "stop": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.3
+  }
+ },
+ "script, reads once": {
+  "click": {
+   "n": 300,
+   "success": 0.9933333333333333,
+   "low": 0.9760219257685385,
+   "high": 0.9981698899670288,
+   "wrong_press": 0.006666666666666667,
+   "median_seconds": 0.5333333333333333
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.8666666666666667
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.06666666666666667,
+   "low": 0.04356717679698387,
+   "high": 0.10072379586772039,
+   "wrong_press": 0.8666666666666667,
+   "median_seconds": 0.4166666666666667
+  },
+  "stop": {
+   "n": 300,
+   "success": 0.0,
+   "low": 0.0,
+   "high": 0.012643429997735661,
+   "wrong_press": 1.0,
+   "median_seconds": null
+  }
+ },
+ "script, 1000 ms reader": {
+  "click": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 2.1333333333333333
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 2.466666666666667
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.56,
+   "low": 0.503420997979743,
+   "high": 0.6150617904205289,
+   "wrong_press": 0.016666666666666666,
+   "median_seconds": 5.133333333333333
+  },
+  "stop": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 2.1
+  }
+ },
+ "script, 500 ms reader": {
+  "click": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 1.1333333333333333
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 1.5
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.8733333333333333,
+   "low": 0.8309179640519985,
+   "high": 0.9063082748830255,
+   "wrong_press": 0.11666666666666667,
+   "median_seconds": 2.1333333333333333
+  },
+  "stop": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 1.1
+  }
+ },
+ "script, 250 ms reader": {
+  "click": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 1.0333333333333332
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 1.3333333333333333
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.94,
+   "low": 0.90715983751747,
+   "high": 0.9617139440845225,
+   "wrong_press": 0.056666666666666664,
+   "median_seconds": 1.6333333333333333
+  },
+  "stop": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.7
+  }
+ },
+ "script, instant reader": {
+  "click": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.6333333333333333
+  },
+  "drag": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.9333333333333333
+  },
+  "moving": {
+   "n": 300,
+   "success": 0.92,
+   "low": 0.883725988586447,
+   "high": 0.9456535302154552,
+   "wrong_press": 0.043333333333333335,
+   "median_seconds": 0.6666666666666666
+  },
+  "stop": {
+   "n": 300,
+   "success": 1.0,
+   "low": 0.9873565700022643,
+   "high": 0.9999999999999999,
+   "wrong_press": 0.0,
+   "median_seconds": 0.3
+  }
+ }
+}

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAC runs</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --series-1: #257de0; --track: #cce3fd; --wash: rgba(37,125,224,0.10);
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --good-text: #006c10;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --series-1: #338ced; --track: #0f4a96; --wash: rgba(51,140,237,0.12); --good-text: #53c556;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --series-1: #338ced; --track: #0f4a96; --wash: rgba(51,140,237,0.12); --good-text: #53c556;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+       font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 20px;
+         border-bottom: 1px solid var(--ring); background: var(--surface-1); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 17px; margin: 0 8px 0 0; font-weight: 600; }
+.muted { color: var(--text-secondary); }
+main { padding: 16px 20px 40px; max-width: 1280px; margin: 0 auto; }
+main.loading { opacity: .55; transition: opacity .2s; }
+h2 { font-size: 15px; font-weight: 600; margin: 26px 0 10px; }
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-top: 14px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 24px; font-weight: 600; margin-top: 2px; }
+.tile .sub { color: var(--text-secondary); font-size: 12px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.alert { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: 8px;
+         background: var(--surface-1); border: 1px solid var(--ring); margin-top: 8px; }
+.alert .icon { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+               font-weight: 700; font-size: 13px; color: #ffffff; }
+.alert.error .icon { background: var(--critical); }
+.alert.warn .icon { background: var(--warning); color: #0b0b0b; }
+.alert.info .icon { background: var(--series-1); }
+.alert.ok .icon { background: var(--good); }
+.alert .kind { font-weight: 600; margin-right: 6px; }
+.state { display: inline-flex; gap: 6px; align-items: center; }
+.state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--axis); }
+.state.running::before { background: var(--series-1); }
+.state.done::before { background: var(--good); }
+.state.failed::before { background: var(--critical); }
+.state.stopped::before, .state.cancelled::before { background: var(--warning); }
+.meter { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin: 6px 0 4px; }
+.meter > div { height: 100%; border-radius: 4px; background: var(--series-1); }
+button, select, input[type=text] { font: inherit; padding: 5px 10px; border-radius: 7px;
+       border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+button { cursor: pointer; }
+button:hover { background: var(--wash); }
+button.danger { border-color: var(--critical); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chart { position: relative; }
+.chart svg { display: block; overflow: visible; max-width: 100%; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .axis { stroke: var(--axis); stroke-width: 1; }
+.chart .tick { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .line { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .area { fill: var(--wash); stroke: none; }
+.chart .dot { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.chart .endlabel { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+.chart .cross { stroke: var(--text-secondary); stroke-width: 1; }
+details { margin-top: 4px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
+details table { font-size: 12px; margin-top: 4px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; display: none; background: var(--surface-1);
+       border: 1px solid var(--ring); border-radius: 8px; padding: 6px 9px; font-size: 12px;
+       box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+#tip .v { font-weight: 600; font-size: 13px; }
+#tip .key { display: inline-block; width: 12px; height: 2px; background: var(--series-1); vertical-align: middle;
+            margin-right: 6px; }
+#msg { min-height: 20px; }
+pre.log { background: var(--page); border: 1px solid var(--ring); border-radius: 8px; padding: 10px; max-height: 420px;
+          overflow: auto; font-size: 12px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+td.ok { font-weight: 600; }
+code { font-size: 12px; }
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <h1>VAC runs on Modal</h1>
+  <span class="muted" id="updated">loading…</span>
+  <span class="row" style="margin-left:auto">
+    <label class="muted"><input type="checkbox" id="auto" checked> refresh every 20 s</label>
+    <button id="refresh">Refresh now</button>
+    <button id="theme" title="Switch light or dark">Theme</button>
+  </span>
+</header>
+<main id="main">
+  <section id="alerts" aria-live="polite"></section>
+  <section class="tiles" id="tiles"></section>
+  <h2>Jobs</h2>
+  <div class="card"><div id="jobs"></div><div id="msg" class="muted"></div>
+    <div id="logbox" hidden><div class="row" style="margin-top:10px"><h3 id="logtitle" style="margin:0">Log</h3>
+      <button id="logrefresh">Reload</button><button id="logclose">Close</button></div><pre class="log" id="log"></pre></div>
+  </div>
+  <div id="checks"></div>
+  <h2>Data</h2>
+  <div class="grid" id="data"></div>
+  <h2>Labels</h2>
+  <div id="labels"></div>
+  <h2>Training</h2>
+  <div id="gpu"></div>
+  <div id="runs"></div>
+  <h2>Start a job</h2>
+  <div class="card">
+    <div class="row">
+      <select id="job">
+        <option value="preflight">Preflight checks (CPU, about 2 min, cents)</option>
+        <option value="preflight_gpu">GPU preflight (2 H100s, about 5 min)</option>
+        <option value="data">Data: download, encode, verify (CPU)</option>
+        <option value="label">Labels (NVIDIA API)</option>
+        <option value="label_local_pilot">Labels pilot: 100 tasks, Qwen4 on our own H100 (about $2)</option>
+        <option value="label_local">Labels: all tasks, Qwen4 on our own H100 (about $5-8)</option>
+        <option value="train_smoke">Training check (30 steps per stage on 2 H100s)</option>
+        <option value="train">Training (full run)</option>
+      </select>
+      <select id="provider" title="Label provider">
+        <option value="nemotron">nemotron</option><option value="nvidia">nvidia (Kimi)</option>
+      </select>
+      <label class="muted" title="Own-GPU labels stop when the estimated spend reaches this">budget $
+        <input type="number" id="budget" value="10" min="1" max="50" step="1" style="width:4.5em"></label>
+      <input type="text" id="run" value="v1" size="8" title="Training run name">
+      <input type="text" id="stages" value="eye controller dagger bridge" size="28" title="Training stages">
+      <button id="start">Start</button>
+    </div>
+    <p class="muted" style="margin:8px 0 0">Stop asks a job to save and finish cleanly at its next check. Cancel kills
+      its container at once (training keeps its last checkpoint). Starting a paid job asks you to type its name.</p>
+  </div>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...kids) {           // all text goes in as text nodes: labels come from model output
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+const SVG = "http://www.w3.org/2000/svg";
+function s(tag, attrs, text) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function num(x, d = 3) {
+  if (x === null || x === undefined || Number.isNaN(x)) return "–";
+  if (typeof x !== "number") return String(x);
+  const a = Math.abs(x);
+  if (a >= 1e4) return Intl.NumberFormat("en", {notation: "compact", maximumFractionDigits: 1}).format(x);
+  if (a >= 100) return Math.round(x).toLocaleString("en");
+  if (a === 0) return "0";
+  if (a < 0.001) return x.toExponential(1);
+  return Number(x.toPrecision(d)).toString();
+}
+function dur(min) {
+  if (min === null || min === undefined) return "–";
+  if (min < 1) return "<1 min";
+  if (min < 90) return Math.round(min) + " min";
+  return (min / 60).toFixed(1) + " h";
+}
+function ago(t, now) { return dur((now - t) / 60); }
+function pct(x) { return x === null || x === undefined ? "–" : Math.round(x * 100) + "%"; }
+function meter(frac) {
+  const f = Math.max(0, Math.min(1, frac || 0));
+  return el("div", {class: "meter", role: "meter", "aria-valuemin": "0", "aria-valuemax": "100",
+                    "aria-valuenow": String(Math.round(f * 100))}, el("div", {style: `width:${(f * 100).toFixed(1)}%`}));
+}
+function tile(label, value, sub) {
+  return el("div", {class: "card tile"}, el("div", {class: "label"}, label), el("div", {class: "value"}, value),
+            sub ? el("div", {class: "sub"}, sub) : null);
+}
+function niceTicks(lo, hi, n = 4) {
+  if (lo === hi) { hi = lo + 1; lo = lo - 1; }
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw) || raw;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+// One-series line chart: 2px line, hairline grid, end dot + end label, crosshair tooltip, table view.
+function lineChart(title, pts, opts = {}) {
+  const box = el("div", {class: "chart"});
+  box.append(el("h3", {}, title));
+  if (!pts || pts.length < 2) { box.append(el("div", {class: "muted"}, "not enough points yet")); return box; }
+  // Drawn once the box is on the page, at its real width, so tick text stays 11px at any column width.
+  requestAnimationFrame(() => drawLine(box, title, pts, opts));
+  return box;
+}
+function drawLine(box, title, pts, opts) {
+  const W = Math.max(260, Math.min(900, box.clientWidth || 520)), H = 170, L = 46, R = 58, T = 8, B = 24;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (opts.zero) y0 = Math.min(0, y0);
+  if (opts.max !== undefined) y1 = Math.max(y1, opts.max);
+  const yt = niceTicks(y0, y1); y0 = Math.min(y0, yt[0]); y1 = Math.max(y1, yt[yt.length - 1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) === x0 ? x0 + 1 : Math.max(...xs);
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
+  const svg = s("svg", {viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `${title}: latest ${num(ys[ys.length - 1])}`});
+  for (const v of yt) {
+    svg.append(s("line", {class: "gridline", x1: L, x2: W - R, y1: Y(v), y2: Y(v)}));
+    svg.append(s("text", {class: "tick", x: L - 6, y: Y(v) + 4, "text-anchor": "end"}, num(v)));
+  }
+  svg.append(s("line", {class: "axis", x1: L, x2: W - R, y1: H - B, y2: H - B}));
+  const xlab = opts.xfmt || (v => num(v, 6));
+  for (const v of niceTicks(x0, x1, 4)) if (v >= x0 && v <= x1)
+    svg.append(s("text", {class: "tick", x: X(v), y: H - 6, "text-anchor": "middle"}, xlab(v)));
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(" ");
+  if (opts.area) svg.append(s("path", {class: "area", d: d + ` L${X(xs[xs.length - 1])} ${Y(y0)} L${X(x0)} ${Y(y0)} Z`}));
+  svg.append(s("path", {class: "line", d}));
+  const last = pts[pts.length - 1];
+  svg.append(s("circle", {class: "dot", cx: X(last[0]), cy: Y(last[1]), r: 4}));
+  svg.append(s("text", {class: "endlabel", x: X(last[0]) + 8, y: Y(last[1]) + 4}, num(last[1]) + (opts.yunit || "")));
+  const cross = s("line", {class: "cross", y1: T, y2: H - B, visibility: "hidden"});
+  const hov = s("circle", {class: "dot", r: 4, visibility: "hidden"});
+  svg.append(cross, hov);
+  const hit = s("rect", {x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", tabindex: "0"});
+  svg.append(hit);
+  const tip = $("tip");
+  function show(clientX, clientY) {
+    const r = svg.getBoundingClientRect(), vx = (clientX - r.left) / r.width * W;
+    let best = 0;
+    for (let i = 1; i < pts.length; i++) if (Math.abs(X(pts[i][0]) - vx) < Math.abs(X(pts[best][0]) - vx)) best = i;
+    const p = pts[best];
+    cross.setAttribute("x1", X(p[0])); cross.setAttribute("x2", X(p[0])); cross.setAttribute("visibility", "visible");
+    hov.setAttribute("cx", X(p[0])); hov.setAttribute("cy", Y(p[1])); hov.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("div", {class: "v"}, num(p[1], 4) + (opts.yunit || "")),
+                        el("div", {class: "muted"}, el("span", {class: "key"}), opts.xfmt ? xlab(p[0]) : `${opts.xname || "step"} ${xlab(p[0])}`));
+    tip.style.display = "block";
+    tip.style.left = Math.min(clientX + 14, window.innerWidth - 160) + "px"; tip.style.top = (clientY + 14) + "px";
+  }
+  function hide() { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); hov.setAttribute("visibility", "hidden"); }
+  hit.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+  hit.addEventListener("pointerleave", hide);
+  hit.addEventListener("focus", () => { const r = svg.getBoundingClientRect(); show(r.right - 60, r.top + 20); });
+  hit.addEventListener("blur", hide);
+  box.append(svg);
+  const rows = pts.slice(-12).reverse().map(p => el("tr", {}, el("td", {class: "num"}, xlab(p[0])), el("td", {class: "num"}, num(p[1], 5))));
+  box.append(el("details", {}, el("summary", {}, "Numbers (latest 12)"),
+    el("table", {}, el("tr", {}, el("th", {class: "num"}, opts.xname || "step"), el("th", {class: "num"}, title)), rows)));
+}
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Requested-By": "vac-dashboard"},
+                               body: JSON.stringify(body || {})});
+  const t = await r.json().catch(() => ({message: r.statusText}));
+  $("msg").textContent = (r.ok ? "" : "Error: ") + (t.message || JSON.stringify(t));
+  load();
+}
+function renderAlerts(alerts) {
+  const box = $("alerts"); box.replaceChildren();
+  const names = {error: "Problem", warn: "Check", info: "Note"}, icons = {error: "!", warn: "!", info: "i"};
+  if (!alerts.length) { box.append(el("div", {class: "alert ok"}, el("span", {class: "icon"}, "✓"), el("span", {}, el("span", {class: "kind"}, "All clear"), "no alerts"))); return; }
+  for (const a of alerts) box.append(el("div", {class: "alert " + a.level}, el("span", {class: "icon", "aria-hidden": "true"}, icons[a.level] || "i"),
+                                        el("span", {}, el("span", {class: "kind"}, names[a.level] || a.level), a.message)));
+}
+function renderJobs(jobs, now) {
+  const t = el("table", {}, el("tr", {}, ...["Job", "State", "Started", "Running", "Detail", "Cost so far", ""].map((h, i) => el("th", {class: i === 5 ? "num" : ""}, h))));
+  for (const j of jobs.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0))) {
+    const end = j.ended || (j.state === "running" ? now : j.updated);
+    const btns = el("span", {class: "row"}, el("button", {onclick: () => showLog(j.job)}, "Log"),
+      j.state === "running" ? el("button", {onclick: () => post(`/api/stop/${j.job}`)}, j.stop_requested ? "Stop asked" : "Stop") : null,
+      j.state === "running" ? el("button", {class: "danger", onclick: () => confirm(`Kill ${j.job} now?`) && post(`/api/cancel/${j.job}`)}, "Cancel") : null);
+    t.append(el("tr", {},
+      el("td", {}, j.job), el("td", {}, el("span", {class: "state " + (j.state || "")}, j.state || "?"), j.state_note ? el("div", {class: "muted"}, j.state_note) : null),
+      el("td", {}, j.started ? new Date(j.started * 1000).toLocaleString() : "–"), el("td", {}, dur((end - j.started) / 60)),
+      el("td", {}, j.detail || ""), el("td", {class: "num"}, "$" + (j.cost_usd ?? 0).toFixed(2)), el("td", {}, btns)));
+  }
+  $("jobs").replaceChildren(jobs.length ? t : el("div", {class: "muted"}, "No jobs yet. Start with the preflight checks below."));
+}
+let logJob = null;
+async function showLog(job) {
+  logJob = job; $("logbox").hidden = false; $("logtitle").textContent = `Log: ${job}`;
+  const r = await fetch(`/api/log/${job}`, {cache: "no-store"});
+  const box = $("log"); box.textContent = r.ok ? (await r.text()) || "(empty)" : `could not load: ${r.status}`;
+  box.scrollTop = box.scrollHeight;
+}
+$("logrefresh").onclick = () => logJob && showLog(logJob);
+$("logclose").onclick = () => { $("logbox").hidden = true; logJob = null; };
+// Results of the live checks: preflight (each check) and the label job's image and first-request checks.
+function renderChecks(jobs) {
+  const box = $("checks"); box.replaceChildren();
+  const pre = jobs.find(j => j.job === "preflight"), lab = jobs.find(j => j.job === "label");
+  const rows = [];
+  if (pre && pre.checks) for (const c of pre.checks) rows.push(["preflight", c.check, c.ok, c.detail]);
+  if (lab && lab.vision) rows.push(["label job", "model sees the test images", lab.vision.ok, JSON.stringify(lab.vision)]);
+  if (lab && lab.label_check) rows.push(["label job", "first real request", lab.label_check.ok, JSON.stringify(lab.label_check)]);
+  if (!rows.length) return;
+  const word = ok => ok === true ? "ok" : ok === false ? "failed" : "skipped";
+  const icon = ok => el("span", {class: "icon", "aria-hidden": "true", style: `display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:12px;font-weight:700;color:${ok === false ? "#fff" : ok ? "#fff" : "#0b0b0b"};background:var(${ok === true ? "--good" : ok === false ? "--critical" : "--warning"})`}, ok === true ? "✓" : ok === false ? "!" : "–");
+  box.append(el("h2", {}, "Checks"), el("div", {class: "card"}, el("table", {},
+    el("tr", {}, el("th", {}, "From"), el("th", {}, "Check"), el("th", {}, "Result"), el("th", {}, "Detail")),
+    rows.map(([src, name, ok, detail]) => el("tr", {}, el("td", {}, src), el("td", {}, name),
+      el("td", {class: "ok"}, icon(ok), word(ok)), el("td", {style: "font-size:12px;word-break:break-word"}, detail))))));
+}
+function renderData(d) {
+  const box = $("data"); box.replaceChildren();
+  const enc = d.encode || {}, dl = d.download || {}, ver = d.verify || {};
+  box.append(el("div", {class: "card"}, el("h3", {}, "Source videos"),
+    meter(dl.total ? dl.have / dl.total : 0), el("div", {}, `${num(dl.have ?? 0)} of ${num(dl.total ?? 3167)} downloaded`),
+    el("div", {class: "muted"}, dl.detail || dl.state || "not started")));
+  box.append(el("div", {class: "card"}, el("h3", {}, "Encoded for training"),
+    meter(enc.total ? enc.done / enc.total : (d.with_video ? d.encoded / d.with_video : 0)),
+    el("div", {}, enc.total ? `${num(enc.done)} of ${num(enc.total)} this run, ${num(enc.failed || 0)} failed` : `${num(d.encoded)} of ${num(d.with_video)} tasks`),
+    el("div", {class: "muted"}, enc.eta_min ? `about ${dur(enc.eta_min)} left at ${num(enc.videos_per_min)} videos/min` : (enc.detail || enc.state || ""))));
+  box.append(el("div", {class: "card"}, el("h3", {}, "Checks"),
+    el("div", {}, ver.detail || "verify has not run"), el("div", {class: "muted"}, `${num(d.tasks)} tasks, ${num(d.aligned)} aligned, ${num(d.labelled)} labelled`)));
+}
+function renderLabels(labels) {
+  const box = $("labels"); box.replaceChildren();
+  const provs = Object.keys(labels);
+  if (!provs.length) { box.append(el("div", {class: "card muted"}, "No labelling yet.")); return; }
+  for (const p of provs) {
+    const L = labels[p];
+    const card = el("div", {class: "card", style: "margin-bottom:12px"}, el("h3", {}, `Provider: ${p}`),
+      meter(L.tasks_total ? L.tasks_done / L.tasks_total : 0),
+      el("div", {class: "row", style: "gap:22px"},
+        el("span", {}, `${num(L.tasks_done)}${L.tasks_total ? " of " + num(L.tasks_total) : ""} tasks`),
+        el("span", {}, `${pct(L.coverage)} of actions labelled`), el("span", {}, `${num(L.tasks_failed)} failed`),
+        el("span", {}, `${num(L.problems)} problems`), el("span", {}, `${num(L.requests_per_min)} requests/min`),
+        el("span", {}, L.eta_min ? `about ${dur(L.eta_min)} left` : ""), el("span", {class: "muted"}, `last answer ${dur(L.last_update_min)} ago`)));
+    if (L.spend) {
+      const sp = L.spend;
+      card.append(el("div", {class: "row", style: "gap:22px;margin-top:6px"},
+        el("span", {}, `$${(sp.spent_usd ?? 0).toFixed(2)} spent of the $${num(L.max_usd)} budget`),
+        el("span", {}, sp.projected_usd != null ? `this run: about $${sp.projected_usd.toFixed(2)}` : "measuring speed"),
+        el("span", {}, L.pilot && L.full_run_projection != null ? `all tasks: about $${L.full_run_projection.toFixed(2)}` : ""),
+        el("span", {}, sp.tasks_per_h ? `${num(sp.tasks_per_h)} tasks/hour` : ""),
+        el("span", {}, L.thinking_off === false ? "thinking could not be switched off" : L.thinking_off ? "thinking off" : "")));
+      card.append(meter(L.max_usd ? Math.min(1, (sp.spent_usd || 0) / L.max_usd) : 0));
+      if (L.vllm_stats) card.append(el("div", {class: "muted", style: "font-size:12px;margin-top:4px;word-break:break-word"}, "vLLM: " + L.vllm_stats));
+    }
+    if (L.recent_errors && L.recent_errors.length) card.append(el("details", {}, el("summary", {}, "Recent errors"), el("ul", {}, L.recent_errors.map(e => el("li", {}, e)))));
+    if (L.samples && L.samples.length) card.append(el("details", {open: ""}, el("summary", {}, "Latest commands written (check they read like a user)"),
+      el("table", {}, el("tr", {}, el("th", {}, "Task"), el("th", {}, "Command"), el("th", {}, "Target"), el("th", {}, "Useful")),
+        L.samples.map(x => el("tr", {}, el("td", {}, x.task + " A" + x.action), el("td", {}, x.command || ""), el("td", {}, x.target || ""), el("td", {}, String(x.useful)))))));
+    box.append(card);
+  }
+}
+function renderGpu(g) {
+  const box = $("gpu"); box.replaceChildren();
+  if (!g) return;
+  const card = el("div", {class: "card", style: "margin-bottom:12px"}, el("h3", {}, `GPUs (10-minute average ${num(g.mean_util_10min)}% busy)`));
+  const t = el("table", {}, el("tr", {}, el("th", {}, "GPU"), el("th", {class: "num"}, "Busy"), el("th", {}, ""), el("th", {class: "num"}, "Memory"), el("th", {class: "num"}, "Power")));
+  for (const r of g.latest) t.append(el("tr", {}, el("td", {}, r.index), el("td", {class: "num"}, r.util + "%"), el("td", {style: "width:40%"}, meter(r.util / 100)),
+    el("td", {class: "num"}, `${num(r.mem_used / 1024)} / ${num(r.mem_total / 1024)} GB`), el("td", {class: "num"}, `${num(r.power)} W`)));
+  card.append(t, lineChart("Average GPU busy (%) over time", g.series, {zero: true, max: 100, yunit: "%", xname: "when", area: true, xfmt: v => Math.abs(v) < 0.5 ? "now" : `${Math.round(Math.abs(v))} min ago`}));
+  box.append(card);
+}
+function renderRuns(runs) {
+  const box = $("runs"); box.replaceChildren();
+  if (!runs.length) { box.append(el("div", {class: "card muted"}, "No training runs yet.")); return; }
+  for (const r of runs) {
+    const lt = r.latest || {};
+    const card = el("div", {class: "card", style: "margin-bottom:12px"},
+      el("h3", {}, `${r.run}`), meter(r.progress),
+      el("div", {class: "row", style: "gap:22px"},
+        el("span", {}, `step ${num(r.step)}${r.total_steps ? " of " + num(r.total_steps) : ""}`),
+        el("span", {}, r.eta_h ? `about ${dur(r.eta_h * 60)} left` : ""), el("span", {}, `loss ${num(lt.loss)}`),
+        el("span", {}, r.rate_key ? `${num(lt[r.rate_key])} ${r.rate_key.replace(/_/g, " ")}` : ""),
+        el("span", {}, `${num(r.skipped)} skipped steps`), el("span", {class: "muted"}, `last log ${dur(r.minutes_since_log)} ago`)));
+    const charts = el("div", {class: "grid", style: "margin-top:10px"});
+    charts.append(lineChart("Training loss", r.curves.loss), lineChart("Gradient norm", r.curves.grad));
+    if (r.throughput && r.throughput.length) charts.append(lineChart((r.rate_key || "throughput").replace(/_/g, " "), r.throughput, {zero: true}));
+    for (const [k, pts] of Object.entries(r.evals || {})) charts.append(lineChart(k.replace(/_/g, " "), pts));
+    card.append(charts);
+    const keys = Object.keys(lt).filter(k => !["step", "time_h"].includes(k));
+    card.append(el("details", {}, el("summary", {}, "All latest numbers"),
+      el("table", {}, keys.map(k => el("tr", {}, el("td", {}, k), el("td", {class: "num"}, num(lt[k], 5)))))));
+    box.append(card);
+  }
+}
+function render(d) {
+  const now = d.time;
+  $("updated").textContent = "updated " + new Date(now * 1000).toLocaleTimeString();
+  renderAlerts(d.alerts || []);
+  const running = (d.jobs || []).filter(j => j.state === "running").map(j => j.job);
+  const lab = Object.values(d.labels || {})[0];
+  const run = (d.runs || [])[0];
+  $("tiles").replaceChildren(
+    tile("Spend so far (estimate)", "$" + (d.cost_usd ?? 0).toFixed(2), "from job run times and Modal's list prices"),
+    tile("Jobs running", String(running.length), running.join(", ") || "none"),
+    tile("Encoded tasks", `${num(d.data.encoded)} / ${num(d.data.with_video)}`, "with usable video"),
+    tile("Labelled actions", lab ? pct(lab.coverage) : "–", lab ? `${num(lab.tasks_done)} tasks via ${lab.provider}` : "no labels yet"),
+    tile("Latest run", run ? run.run : "–", run ? `step ${num(run.step)}, loss ${num((run.latest || {}).loss)}` : "not started"));
+  renderJobs(d.jobs || [], now); renderChecks(d.jobs || []); renderData(d.data || {}); renderLabels(d.labels || {}); renderGpu(d.gpu); renderRuns(d.runs || []);
+}
+let lastData = null, resizeTimer = null;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => lastData && render(lastData), 250); });
+async function load() {
+  $("main").classList.add("loading");
+  try {
+    const d = window.__DEMO__ || await (await fetch("/api/status", {cache: "no-store"})).json();
+    lastData = d; render(d);
+  } catch (e) { $("updated").textContent = "could not load: " + e; }
+  $("main").classList.remove("loading");
+}
+$("refresh").onclick = load;
+$("theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+};
+$("start").onclick = () => {
+  const job = $("job").value, provider = $("provider").value, run = $("run").value.trim(), stages = $("stages").value.trim();
+  const paid = {train: "Full training on 8 H100s costs about $39 an hour.", train_smoke: "About 15-20 minutes on 2 H100s, about $3.",
+                data: "CPU only, about $5 (download, then encode on up to 40 containers).", label: "Runs for hours; NVIDIA's trial is free, the container costs about $0.25 an hour.",
+                preflight_gpu: "Two H100s for about 5 minutes, about $1.",
+                label_local_pilot: `One H100 for about 20 minutes (start-up, then 100 tasks), about $2; stops at $${$("budget").value}. The first time, the model's 60 GB is fetched into the volume first (CPU, cents).`,
+                label_local: `One H100 for about 1-1.5 hours, about $5-8 by estimate; stops at $${$("budget").value}, keeping the answers so far.`}[job];
+  if (paid && prompt(`${paid}\nType ${job} to start it.`) !== job) return;
+  post(`/api/start/${job}`, {provider, run, stages, max_usd: $("budget").value, thinking: "off"});
+};
+$("job").onchange = () => { if ($("job").value === "label_local_pilot") $("budget").value = 3; else if ($("job").value === "label_local") $("budget").value = 10; };
+setInterval(() => { if ($("auto").checked) load(); }, 20000);
+load();
+</script>
+</body>
+</html>

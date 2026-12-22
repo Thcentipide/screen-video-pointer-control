@@ -1,0 +1,8 @@
+dropped pairs with non-finite features: [np.int64(567), np.int64(768)]; 798 train pairs, 200 test pairs
+S480         target found: median    25 px, within 40 px 78% | motion: median error  49.5 deg, within 45 deg 47% | mirrored pairs both right 48% (seed spread 3%, chance 25%)
+S640         target found: median    18 px, within 40 px 84% | motion: median error  66.2 deg, within 45 deg 36% | mirrored pairs both right 32% (seed spread 3%, chance 25%)
+B480         target found: median    23 px, within 40 px 87% | motion: median error  29.8 deg, within 45 deg 65% | mirrored pairs both right 79% (seed spread 3%, chance 25%)
+S640-fit     target found: median    17 px, within 40 px 86% | motion: median error  61.7 deg, within 45 deg 38% | mirrored pairs both right 33% (seed spread 12%, chance 25%)
+S640-nohist  target found: median    19 px, within 40 px 82% | motion: median error  90.0 deg, within 45 deg 25% | mirrored pairs both right 0% (seed spread 0%, chance 25%)
+S480-random  target found: median   460 px, within 40 px 0% | motion: median error  90.0 deg, within 45 deg 24% | mirrored pairs both right 0% (seed spread 0%, chance 25%)
+saved results/probes_20261218_203713.json

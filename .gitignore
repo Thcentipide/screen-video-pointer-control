@@ -1,0 +1,47 @@
+# Data, weights, runs and bundles never go in Git (the built dataset contains personal data)
+.venv/
+.claude/
+runs/
+third_party/
+downloads/
+weights/
+data/
+dist/
+__pycache__/
+.pytest_cache/
+
+# Results: only the benchmark notes, their numbers, logs and animations
+results/*
+!results/levjepa_bench_notes.md
+!results/*.gif
+!results/crop_cost_*.json
+!results/eye_compare_*.json
+!results/eye_cost_*.json
+!results/history_sweep_*.json
+!results/probes_*.json
+!results/replay_*.json
+!results/resolution_cost_*.json
+!results/stack_train_cost_*.json
+!results/train_cost_*.json
+!results/learned.json
+!results/scripted.json
+!results/eye_compare_log.txt
+!results/history_sweep_log.txt
+!results/probes_log.txt
+!results/replay_full_log.txt
+!results/replay_soak_log.txt
+
+# Secrets and large binaries
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pt
+*.pth
+*.safetensors
+*.py[cod]
+*.mp4
+*.npz
+*.npy
+*.tar.gz

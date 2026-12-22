@@ -1,0 +1,48 @@
+[
+ {
+  "job": "controller",
+  "head_params_m": 4.6,
+  "batch": 8,
+  "eye_fwd_ms_per_sample": 61.1,
+  "head_step_ms_per_sample": 1.88,
+  "peak_gb": 0.7
+ },
+ {
+  "job": "controller",
+  "head_params_m": 4.6,
+  "batch": 32,
+  "eye_fwd_ms_per_sample": 61.3,
+  "head_step_ms_per_sample": 1.63,
+  "peak_gb": 2.24
+ },
+ {
+  "job": "slm_lora",
+  "base_params_m": 440,
+  "trainable_m": 13.0,
+  "batch": 4,
+  "seq": 320,
+  "ms_per_sample": 131.9,
+  "tokens_per_s": 2426,
+  "peak_gb": 1.15
+ },
+ {
+  "job": "slm_lora",
+  "base_params_m": 440,
+  "trainable_m": 13.0,
+  "batch": 8,
+  "seq": 320,
+  "ms_per_sample": 122.4,
+  "tokens_per_s": 2615,
+  "peak_gb": 1.33
+ },
+ {
+  "job": "slm_lora",
+  "base_params_m": 440,
+  "trainable_m": 13.0,
+  "batch": 16,
+  "seq": 320,
+  "ms_per_sample": 120.9,
+  "tokens_per_s": 2647,
+  "peak_gb": 1.63
+ }
+]

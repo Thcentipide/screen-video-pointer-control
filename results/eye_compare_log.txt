@@ -1,0 +1,32 @@
+  50 pairs encoded, 64 s
+  100 pairs encoded, 129 s
+  150 pairs encoded, 199 s
+  200 pairs encoded, 271 s
+  250 pairs encoded, 346 s
+  300 pairs encoded, 418 s
+  350 pairs encoded, 489 s
+  400 pairs encoded, 560 s
+  450 pairs encoded, 631 s
+  500 pairs encoded, 702 s
+  550 pairs encoded, 776 s
+  600 pairs encoded, 847 s
+  650 pairs encoded, 917 s
+  700 pairs encoded, 986 s
+  750 pairs encoded, 1061 s
+  800 pairs encoded, 1161 s
+  850 pairs encoded, 1325 s
+  900 pairs encoded, 1410 s
+  950 pairs encoded, 1528 s
+  1000 pairs encoded, 1729 s
+extraction done: 0 non-finite encodes
+labels identical: True; B480-N8 vs sweep N8-s1 token cosine, worst over 20 samples: 1.00000
+dropped non-finite pairs: []
+S480-N8  | target   32 px (within 40: 59%) | motion  35.3 deg | pairs both right 75% (seeds 75%/70%/80%) | slow 80% mid 74% fast 72% | skipped steps 0
+S480-N4  | target   31 px (within 40: 62%) | motion  31.3 deg | pairs both right 75% (seeds 75%/76%/76%) | slow 81% mid 75% fast 72% | skipped steps 0
+S640-N8  | target   24 px (within 40: 63%) | motion  43.0 deg | pairs both right 68% (seeds 73%/65%/66%) | slow 75% mid 70% fast 61% | skipped steps 0
+S640-N4  | target   22 px (within 40: 66%) | motion  38.1 deg | pairs both right 71% (seeds 72%/71%/70%) | slow 75% mid 78% fast 62% | skipped steps 0
+S720-N8  | target   21 px (within 40: 66%) | motion  38.2 deg | pairs both right 71% (seeds 72%/68%/74%) | slow 82% mid 71% fast 63% | skipped steps 0
+S720-N4  | target   18 px (within 40: 69%) | motion  36.9 deg | pairs both right 69% (seeds 74%/68%/66%) | slow 77% mid 67% fast 65% | skipped steps 0
+B480-N8  | target   25 px (within 40: 75%) | motion  15.6 deg | pairs both right 95% (seeds 95%/96%/95%) | slow 95% mid 92% fast 97% | skipped steps 0
+B480-N4  | target   25 px (within 40: 76%) | motion  15.9 deg | pairs both right 95% (seeds 96%/95%/94%) | slow 95% mid 92% fast 97% | skipped steps 0
+saved results/eye_compare_20261219_190156.json

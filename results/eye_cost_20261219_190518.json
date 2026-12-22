@@ -1,0 +1,146 @@
+[
+ {
+  "eye": "S480",
+  "frames": 4,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 43.8,
+  "p95_ms": 83.6,
+  "max_ms": 97.2
+ },
+ {
+  "eye": "S480",
+  "frames": 4,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 10.1,
+  "p95_ms": 11.8,
+  "max_ms": 14.6
+ },
+ {
+  "eye": "S480",
+  "frames": 8,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 53.2,
+  "p95_ms": 110.4,
+  "max_ms": 125.6
+ },
+ {
+  "eye": "S480",
+  "frames": 8,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 63.5,
+  "p95_ms": 103.2,
+  "max_ms": 122.1
+ },
+ {
+  "eye": "S640",
+  "frames": 4,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 63.7,
+  "p95_ms": 137.0,
+  "max_ms": 155.4
+ },
+ {
+  "eye": "S640",
+  "frames": 4,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 64.0,
+  "p95_ms": 136.7,
+  "max_ms": 150.7
+ },
+ {
+  "eye": "S640",
+  "frames": 8,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 134.6,
+  "p95_ms": 221.6,
+  "max_ms": 239.3
+ },
+ {
+  "eye": "S640",
+  "frames": 8,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 70.0,
+  "p95_ms": 173.1,
+  "max_ms": 226.8
+ },
+ {
+  "eye": "S720",
+  "frames": 4,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 68.0,
+  "p95_ms": 174.6,
+  "max_ms": 198.0
+ },
+ {
+  "eye": "S720",
+  "frames": 4,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 29.3,
+  "p95_ms": 86.0,
+  "max_ms": 129.7
+ },
+ {
+  "eye": "S720",
+  "frames": 8,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 115.9,
+  "p95_ms": 282.4,
+  "max_ms": 294.7
+ },
+ {
+  "eye": "S720",
+  "frames": 8,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 138.4,
+  "p95_ms": 240.2,
+  "max_ms": 292.2
+ },
+ {
+  "eye": "B480",
+  "frames": 4,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 24.2,
+  "p95_ms": 27.9,
+  "max_ms": 39.5
+ },
+ {
+  "eye": "B480",
+  "frames": 4,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 92.8,
+  "p95_ms": 156.8,
+  "max_ms": 165.3
+ },
+ {
+  "eye": "B480",
+  "frames": 8,
+  "every": 1,
+  "spacing_ms": 33,
+  "mean_ms": 39.7,
+  "p95_ms": 63.7,
+  "max_ms": 217.1
+ },
+ {
+  "eye": "B480",
+  "frames": 8,
+  "every": 4,
+  "spacing_ms": 133,
+  "mean_ms": 126.5,
+  "p95_ms": 191.1,
+  "max_ms": 225.0
+ }
+]

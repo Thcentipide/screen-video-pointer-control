@@ -1,0 +1,24 @@
+[
+ {
+  "config": "B480",
+  "res": "480x272",
+  "slm": "qwen3-0.6b",
+  "mode": "always",
+  "clips": "soak-all",
+  "p50": 22.062049989472143,
+  "p95": 26.068183322786354,
+  "p99": 27.74319266172824,
+  "max": 42.3550000123214,
+  "late": 2,
+  "skipped": 0,
+  "ticks": 18000,
+  "encoded_ticks": 18000,
+  "image_changed": -1,
+  "fresh_p99": 27.74319266172824,
+  "pointer_only_p99": NaN,
+  "age_slope_ms_per_s": -4.8048915059056846e-05,
+  "cmd_to_goal_p50": 269.4360999885248,
+  "cmd_to_goal_max": 868.8215000147466,
+  "peak_gb": 1.4268159866333008
+ }
+]

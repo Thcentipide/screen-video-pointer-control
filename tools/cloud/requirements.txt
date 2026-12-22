@@ -1,0 +1,10 @@
+# Python packages for the rented GPU machine. PyTorch is installed separately by setup_vm.sh (CUDA build).
+# Versions in brackets are the ones tested on the laptop on 2026-12-21.
+av>=14                 # [19.1.0] video decode and the libx264 encoder (included in its wheels)
+numpy>=1.26            # [2.5.5]
+pillow>=10             # [13.0.0] simulator text and icons
+safetensors>=0.4       # [0.8.0] Qwen3 weights
+tokenizers>=0.20       # [0.23.3] Qwen3 tokenizer
+huggingface_hub>=1.0   # [2.8.0] PSAI videos and Qwen3 download
+hf_xet                 # fast Hugging Face downloads
+pyarrow>=15            # [26.0.1] only needed to re-run psai_build index
